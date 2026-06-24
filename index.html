@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- (၁) Browser Tab မှာ ပေါ်မယ့် Title ကို ဒီနေရာမှာ ပြင်ပါ -->
+    <title>မင်းအတွက် သီးသန့်ချစ်စာလွှာလေး 💖</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Myanmar Unicode and Romantic fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Pyidaungsu:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Pyidaungsu', 'Playfair Display', serif;
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 50%, #ffb3c6 100%);
+            overflow-x: hidden;
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: absolute;
+            pointer-events: none;
+            animation: floatUp 6s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Envelope transition styles */
+        .envelope-wrapper {
+            perspective: 1000px;
+        }
+        
+        .envelope {
+            position: relative;
+            transition: transform 0.5s ease;
+        }
+
+        /* Sparkle effect */
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        .sparkler {
+            animation: sparkle 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center relative p-4 overflow-hidden select-none">
+
+    <!-- Background music effect trigger -->
+    <div class="absolute top-4 right-4 z-50">
+        <button id="musicToggle" class="bg-white/80 backdrop-blur-md p-3 rounded-full shadow-lg text-rose-500 hover:scale-115 transition-transform duration-300">
+            <svg id="musicIcon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+            </svg>
+        </button>
+    </div>
+
+    <!-- Soft Ambient Lights -->
+    <div class="absolute top-1/4 left-1/4 w-72 h-72 bg-pink-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-rose-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse" style="animation-delay: 2s;"></div>
+
+    <!-- MAIN ENVELOPE (Shown at first) -->
+    <div id="envelopeSection" class="w-full max-w-md z-10 transition-all duration-1000 transform scale-100">
+        <div class="text-center mb-6">
+            <!-- (၂) စာအိတ်အပေါ်က ခေါင်းစဉ်စာသားကို ဒီနေရာမှာ ပြင်ပါ -->
+            <h1 class="text-2xl font-bold text-rose-600 mb-2 drop-shadow-sm">မင်းအတွက် ရည်ရွယ်တဲ့ စာလေးတစ်စောင်...💌</h1>
+            <!-- (၃) စာအိတ်အပေါ်က ဒုတိယစာသားလေးကို ဒီနေရာမှာ ပြင်ပါ -->
+            <p class="text-gray-600 text-sm">ဖွင့်ဖတ်ကြည့်ဖို့ စာအိတ်လေးကို နှိပ်လိုက်ပါနော်</p>
+        </div>
+
+        <div class="envelope-wrapper flex justify-center cursor-pointer" onclick="openLetter()">
+            <div class="envelope w-72 h-52 bg-rose-100 rounded-b-xl shadow-2xl relative border-2 border-rose-200 hover:scale-105 transition-all duration-300">
+                <!-- Flap (Closed state) -->
+                <div id="flap" class="absolute top-0 left-0 w-full h-0 border-t-[110px] border-t-rose-400 border-x-[144px] border-x-transparent origin-top transition-all duration-500 z-30"></div>
+                
+                <!-- Inner Letter Peek -->
+                <div class="absolute top-4 left-4 right-4 bottom-2 bg-white rounded-md shadow-inner flex flex-col items-center justify-center p-4 z-10">
+                    <div class="text-rose-500 animate-bounce">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Envelope Front Body -->
+                <div class="absolute bottom-0 left-0 w-full h-28 bg-rose-200/90 rounded-b-xl z-20 border-t border-rose-300"></div>
+                <!-- Love Seal -->
+                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-red-500 hover:bg-red-600 text-white rounded-full p-4 shadow-lg z-40 transition-transform duration-300 hover:scale-110">
+                    <span class="text-xl">❤️</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="flex justify-center mt-8">
+            <span class="sparkler text-rose-500 text-3xl">✨</span>
+            <span class="sparkler text-rose-400 text-2xl mx-4" style="animation-delay: 0.5s;">💖</span>
+            <span class="sparkler text-rose-500 text-3xl" style="animation-delay: 1s;">✨</span>
+        </div>
+    </div>
+
+
+    <!-- THE CONFESSION CARD (Initially Hidden) -->
+    <div id="confessionSection" class="hidden w-full max-w-lg z-10 mx-auto px-4 transform translate-y-10 opacity-0 transition-all duration-1000">
+        <div class="bg-white/80 backdrop-blur-md rounded-3xl p-6 md:p-8 shadow-2xl border border-white/50 relative">
+            
+            <!-- Polaroid Photo Frame -->
+            <div class="flex justify-center mb-6">
+                <div class="bg-white p-4 pb-6 rounded shadow-xl rotate-[-2deg] hover:rotate-0 transition-transform duration-500 w-64 border border-gray-100">
+                    <div class="w-full h-48 bg-rose-100 rounded overflow-hidden relative flex items-center justify-center">
+                        <!-- Sweet Couple Illustration -->
+                        <svg viewBox="0 0 200 200" class="w-full h-full bg-pink-50">
+                            <circle cx="100" cy="100" r="70" fill="#ffe3e8"/>
+                            <path d="M100 60 C 110 30, 150 30, 150 70 C 150 110, 100 150, 100 170 C 100 150, 50 110, 50 70 C 50 30, 90 30, 100 60 Z" fill="#ffb3c6" opacity="0.4" />
+                            
+                            <g transform="translate(70, 100)">
+                                <circle cx="0" cy="0" r="22" fill="#fbc4b4"/>
+                                <path d="M-22 0 C-22 -15, 22 -15, 22 0 Z" fill="#4a3728"/>
+                                <circle cx="-6" cy="3" r="2" fill="#333"/>
+                                <circle cx="6" cy="3" r="2" fill="#333"/>
+                                <path d="M-3 10 Q 0 13, 3 10" fill="none" stroke="#333" stroke-width="1.5" stroke-linecap="round"/>
+                                <path d="M-20 22 C-20 40, 20 40, 20 22 Z" fill="#70d6ff"/>
+                            </g>
+
+                            <g transform="translate(130, 100)">
+                                <circle cx="0" cy="0" r="22" fill="#fbd3c6"/>
+                                <path d="M-22 0 C-22 -20, 22 -20, 22 0" fill="#a06040"/>
+                                <path d="M-22 0 C-25 15, -15 25, -15 30 M22 0 C25 15, 15 25, 15 30" fill="none" stroke="#a06040" stroke-width="8" stroke-linecap="round"/>
+                                <circle cx="-6" cy="3" r="2" fill="#333"/>
+                                <circle cx="6" cy="3" r="2" fill="#333"/>
+                                <path d="M-3 10 Q 0 13, 3 10" fill="none" stroke="#333" stroke-width="1.5" stroke-linecap="round"/>
+                                <path d="M-20 22 C-20 40, 20 40, 20 22 Z" fill="#ff70a6"/>
+                            </g>
+                            
+                            <path d="M100 70 C 103 65, 110 65, 110 70 C 110 75, 100 80, 100 83 C 100 80, 90 75, 90 70 C 90 65, 97 65, 100 70 Z" fill="#ff4d6d" />
+                        </svg>
+                    </div>
+                    <!-- (၄) ဓာတ်ပုံဘောင်အောက်က စာသားလေးကို ဒီနေရာမှာ ပြင်ပါ -->
+                    <div class="text-center mt-3 text-rose-600 font-bold tracking-wider text-sm">
+                        မင်းနဲ့ငါ့ရဲ့ နေ့ရက်များ 🌸
+                    </div>
+                </div>
+            </div>
+
+            <!-- Heartwarming Message -->
+            <div class="text-center space-y-4 my-6 text-gray-800">
+                <!-- (၅) နှုတ်ဆက်စာသား / နာမည် ထည့်ချင်ရင် ဒီနေရာမှာ ပြင်ပါ -->
+                <h2 class="text-2xl font-bold text-rose-600">Hey... မင်းလေး သိလား? 🥰</h2>
+                
+                <div class="text-md leading-relaxed space-y-3 px-2">
+                    <!-- (၆) မိမိပြောချင်တဲ့ ရင်ဖွင့်စကား စာပိုဒ် (၁) -->
+                    <p>မင်းကို ပထမဆုံး စတင်တွေ့ခဲ့ရတဲ့ နေ့လေးကစပြီး ငါ့ရဲ့ စိတ်ကူးကမ္ဘာလေးထဲမှာ မင်းကပဲ အမြဲ နေရာယူထားခဲ့တာပါ...</p>
+                    
+                    <!-- (၇) မိမိပြောချင်တဲ့ ရင်ဖွင့်စကား စာပိုဒ် (၂) - ပိုပြီး အသားပေးပြချင်တဲ့ စာသား -->
+                    <p class="font-semibold text-rose-500">"မင်းရဲ့ အပြုံးလေးတွေ၊ မင်းရဲ့ မျက်လုံးလေးတွေက ငါ့ရဲ့ နေ့ရက်တိုင်းကို ပိုပြီး စိုပြေတောက်ပစေခဲ့တယ်"</p>
+                    
+                    <!-- (၈) မိမိပြောချင်တဲ့ ရင်ဖွင့်စကား စာပိုဒ် (၃) -->
+                    <p>ဒီရင်ထဲက စကားလုံးတွေကို မင်းသိအောင် အမြဲ ဖွင့်ပြောချင်ခဲ့ပေမယ့် အခုလို ရဲရဲဝံ့ဝံ့လေးပဲ ဖန်တီးပြီး ဖွင့်ဟလိုက်ရပါတယ်... 💖</p>
+                </div>
+                
+                <div class="border-t border-dashed border-rose-200 pt-4">
+                    <!-- (၉) အဓိက မေးချင်တဲ့ Confession မေးခွန်းစာသားကို ဒီနေရာမှာ ပြင်ပါ -->
+                    <p class="text-lg font-bold text-rose-700">"ငါ့ရဲ့ အချစ်ဦး/Crush လေး ဖြစ်ပေးနိုင်မလားဟင်? 🥺👉👈"</p>
+                </div>
+            </div>
+
+            <!-- INTERACTIVE BUTTONS -->
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mt-8 relative min-h-[80px]" id="actionButtons">
+                <!-- (၁၀) "Yes" ခလုတ်ထဲက စာသားကို ဒီနေရာမှာ ပြင်ပါ -->
+                <button id="yesBtn" onclick="celebrateLove()" class="w-full sm:w-auto px-10 py-4 bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-600 hover:to-rose-700 text-white font-bold rounded-full shadow-lg hover:shadow-rose-400/50 transform hover:-translate-y-1 transition-all duration-300 text-lg flex items-center justify-center gap-2">
+                    <span>အင်း... ချစ်တာပေါ့ 💖</span>
+                </button>
+                
+                <!-- (၁၁) "No" ခလုတ်ထဲက စာသားကို ဒီနေရာမှာ ပြင်ပါ -->
+                <button id="noBtn" class="w-full sm:w-auto px-8 py-4 bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold rounded-full shadow-md transition-all duration-300 text-md whitespace-nowrap">
+                    မချစ်ဘူး 🥺
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CELEBRATION MODAL (Success Screen) -->
+    <div id="celebrationModal" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-8 max-w-sm w-full text-center shadow-2xl border-4 border-rose-400 transform scale-90 transition-all duration-500" id="celebrationCard">
+            <div class="flex justify-center mb-4">
+                <span class="text-7xl animate-ping absolute opacity-40">💖</span>
+                <span class="text-7xl relative">💖</span>
+            </div>
+            
+            <!-- (၁၂) Yes နှိပ်ပြီးသွားရင် ပေါ်လာမယ့် ခေါင်းစဉ်ကို ဒီနေရာမှာ ပြင်ပါ -->
+            <h3 class="text-2xl font-bold text-rose-600 mb-2">OMG! တကယ်ကြီးလားဟင်? 😍</h3>
+            
+            <!-- (၁၃) Yes နှိပ်ပြီးရင် ပေါ်လာမယ့် အသေးစိတ်စာသားကို ဒီနေရာမှာ ပြင်ပါ -->
+            <p class="text-gray-700 leading-relaxed mb-6">
+                ဒီနေ့ဟာ ငါ့အတွက်တော့ အပျော်ဆုံး နေ့ရက်လေးပါပဲ။ မင်းကို အမြဲတမ်း ပျော်ရွှင်အောင် ထားပါ့မယ်လို့ ကတိပေးပါတယ်နော်။ 👩‍❤️‍👨
+            </p>
+            
+            <div class="bg-pink-50 rounded-2xl p-4 border border-pink-200 mb-6">
+                <!-- (၁၄) အမှတ်တရနေ့စွဲရဲ့ စာသားခေါင်းစဉ်လေးကို ဒီနေရာမှာ ပြင်ပါ -->
+                <span class="text-sm text-rose-500 font-semibold block mb-1">Our Special Memory Start From</span>
+                <span id="currentDate" class="text-lg font-bold text-rose-700"></span>
+            </div>
+
+            <!-- (၁၅) အပိတ်ခလုတ်ပေါ်က စာသားကို ဒီနေရာမှာ ပြင်ပါ -->
+            <button onclick="closeCelebration()" class="w-full py-3 bg-gradient-to-r from-rose-500 to-pink-500 text-white font-bold rounded-xl shadow-lg hover:shadow-pink-300/50 hover:scale-105 transition-transform">
+                စိတ်ချပါနော် 😘
+            </button>
+        </div>
+    </div>
+
+
+    <script>
+        // Generate Floating Hearts on Background
+        function createHeart() {
+            const heartIcons = ['💖', '❤️', '💕', '🌸', '✨', '💘'];
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerText = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+            const duration = Math.random() * 4 + 4;
+            heart.style.animationDuration = duration + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, duration * 1000);
+        }
+
+        setInterval(createHeart, 500);
+
+        // Web Audio synthesized melody
+        let audioCtx;
+        function playCuteMelody() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            const notes = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63];
+            let time = audioCtx.currentTime;
+            
+            notes.forEach((note, index) => {
+                const osc = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.value = note;
+                gainNode.gain.setValueAtTime(0.15, time + index * 0.3);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, time + index * 0.3 + 0.5);
+                osc.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                osc.start(time + index * 0.3);
+                osc.stop(time + index * 0.3 + 0.6);
+            });
+        }
+
+        const musicToggle = document.getElementById('musicToggle');
+        musicToggle.addEventListener('click', () => {
+            playCuteMelody();
+            for(let i=0; i<10; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+        });
+
+        // Open Envelope transition
+        function openLetter() {
+            const flap = document.getElementById('flap');
+            const envelopeSection = document.getElementById('envelopeSection');
+            const confessionSection = document.getElementById('confessionSection');
+
+            playCuteMelody();
+
+            flap.style.transform = 'rotateX(180deg)';
+            flap.style.zIndex = '10';
+
+            setTimeout(() => {
+                envelopeSection.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => {
+                    envelopeSection.classList.add('hidden');
+                    confessionSection.classList.remove('hidden');
+                    confessionSection.offsetHeight;
+                    confessionSection.classList.remove('translate-y-10', 'opacity-0');
+                    confessionSection.classList.add('translate-y-0', 'opacity-100');
+                }, 400);
+            }, 600);
+        }
+
+        // Playful No Button Logic
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        
+        let noCount = 0;
+        
+        // (၁၆) "မချစ်ဘူး" ဆိုတဲ့ No ခလုတ်ကို လိုက်နှိပ်ရင် ပြေးရင်းနဲ့ ပေါ်လာမယ့် စာတိုလေးတွေကို ဒီနေရာမှာ စိတ်ကြိုက်ပြောင်းနိုင်ပါတယ်
+        const sweetExcuses = [
+            "စဉ်းစားဦးလေ...🥺",
+            "တကယ်ကြီးလား? 😭",
+            "ပြန်မေးမယ်နော် ❤️",
+            "မရဘူး... Yes ပဲ နှိပ်တော့နော် 💕",
+            "ပြေးမလွတ်ပါဘူးနော် 😜"
+        ];
+
+        function moveNoButton() {
+            if(audioCtx) {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.frequency.value = 400 + Math.random() * 200;
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.2);
+            }
+
+            noBtn.innerText = sweetExcuses[noCount % sweetExcuses.length];
+            noCount++;
+
+            yesBtn.style.transform = `scale(${1 + (noCount * 0.15)})`;
+            
+            const x = (Math.random() - 0.5) * 200;
+            const y = (Math.random() - 0.5) * 120;
+            
+            noBtn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        noBtn.addEventListener('mouseenter', moveNoButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        // Celebrate Love
+        function celebrateLove() {
+            for (let i = 0; i < 40; i++) {
+                setTimeout(createHeart, i * 50);
+            }
+
+            const dateSpan = document.getElementById('currentDate');
+            const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
+            dateSpan.innerText = new Date().toLocaleDateString('my-MM', options);
+
+            const modal = document.getElementById('celebrationModal');
+            const card = document.getElementById('celebrationCard');
+            
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                card.classList.remove('scale-90');
+                card.classList.add('scale-100');
+            }, 50);
+
+            playJoyfulMusic();
+        }
+
+        function playJoyfulMusic() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const notes = [261.63, 329.63, 392.00, 523.25, 587.33, 659.25, 783.99];
+            let time = audioCtx.currentTime;
+            
+            notes.forEach((note, index) => {
+                const osc = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.value = note;
+                gainNode.gain.setValueAtTime(0.1, time + index * 0.15);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, time + index * 0.15 + 0.4);
+                osc.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                osc.start(time + index * 0.15);
+                osc.stop(time + index * 0.15 + 0.4);
+            });
+        }
+
+        function closeCelebration() {
+            const modal = document.getElementById('celebrationModal');
+            modal.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
